@@ -111,6 +111,16 @@ npm run test:e2e
 
 Playwright startar Vite och API:t på separata testportar. Testerna använder API:ts demoalbum.
 
+### Buggdemo för statusfiltret
+
+1. Kommentera tillfälligt ut raden `localStorage.setItem(key, JSON.stringify(newValue))` i `src/hooks/useLocalStorage.ts`. När du väljer **Listened** uppdateras filtret direkt, men efter omladdning återställs det till **All**.
+2. Kör testet nedan. Det ska bli rött vid kontrollen efter `page.reload()`, där `aria-pressed` för **Listened** är `false`.
+3. Återställ raden och kör samma kommando. Testet ska bli grönt. Kör sedan `npm run test:e2e` för att visa hela testsviten.
+
+```bash
+npm run test:e2e -- e2e/album-filter.spec.ts -g 'keeps the selected status filter'
+```
+
 ## API
 
 API:t kör lokalt på `127.0.0.1:3001`. Vite vidarebefordrar anrop till `/api/albums` från appen. Varje webbläsarsession får en egen demosamling. SQLite körs i minnet och samlingarna återställs när API-servern startas om.
