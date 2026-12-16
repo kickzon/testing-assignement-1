@@ -100,6 +100,17 @@ npm run preview
 
 Förhandsvisar den färdiga produktionsversionen lokalt. Kör också `npm run dev:api` för att använda albumfunktionerna i förhandsvisningen.
 
+## E2E-tester
+
+Installera Chromiums testversion första gången och kör sedan testerna:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+Playwright startar Vite och API:t på separata testportar. Testerna använder API:ts demoalbum.
+
 ## API
 
 API:t kör lokalt på `127.0.0.1:3001`. Vite vidarebefordrar anrop till `/api/albums` från appen. Varje webbläsarsession får en egen demosamling. SQLite körs i minnet och samlingarna återställs när API-servern startas om.
