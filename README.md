@@ -1,6 +1,6 @@
 # SoundShelf
 
-SoundShelf är en musikapp där användaren kan skapa och hantera en personlig samling av album. Appen är byggd med React och TypeScript och använder Shelf API för att lagra informationen.
+SoundShelf är en musikapp där användaren kan skapa och hantera en personlig samling av album. Appen är byggd med React och TypeScript och har ett eget API i Node.js.
 
 Detta projekt är skapat som inlämningsuppgift 2 i kursen JavaScript-ramverk. Jag siktar på betyget VG.
 
@@ -33,25 +33,25 @@ Projektet använder:
 - TypeScript
 - React Router
 - Vite
-- Shelf API
+- Node.js och SQLite
 - CSS
 - ESLint
 - Local Storage
 
 ## Installation
 
-För att köra projektet lokalt behöver du ha Node.js och npm installerat.
+För att köra projektet lokalt behöver du Node.js 24 och npm.
 
 1. Klona repot:
 
 ```bash
-git clone https://github.com/kickzon/react-assignment-2-questlog.git
+git clone https://github.com/kickzon/testing-assignement-1.git
 ```
 
 2. Gå till projektets mapp:
 
 ```bash
-cd react-assignment-2-questlog
+cd testing-assignement-1
 ```
 
 3. Installera projektets dependencies:
@@ -60,7 +60,13 @@ cd react-assignment-2-questlog
 npm install
 ```
 
-4. Starta utvecklingsservern:
+4. Starta API:t i en terminal:
+
+```bash
+npm run dev:api
+```
+
+5. Starta Vite i en andra terminal:
 
 ```bash
 npm run dev
@@ -92,17 +98,11 @@ Kontrollerar koden med ESLint.
 npm run preview
 ```
 
-Förhandsvisar den färdiga produktionsversionen lokalt.
+Förhandsvisar den färdiga produktionsversionen lokalt. Kör också `npm run dev:api` för att använda albumfunktionerna i förhandsvisningen.
 
 ## API
 
-Appen använder [Shelf API](https://shelf-api-mu.vercel.app/docs) för att hämta och spara album.
-
-Mitt handle i API:et är:
-
-```text
-kickzon-music
-```
+API:t kör lokalt på `127.0.0.1:3001`. Vite vidarebefordrar anrop till `/api/albums` från appen. Varje webbläsarsession får en egen demosamling. SQLite körs i minnet och samlingarna återställs när API-servern startas om.
 
 Appen använder följande typer av API-anrop:
 
@@ -154,6 +154,6 @@ Statusfiltret sparas med en separat Local Storage-hook eftersom filtret ska finn
 
 ## Publicerad app
 
-Appen är publicerad på Vercel:
+Den tidigare kursversionen finns publicerad på Vercel:
 
 [https://react-assignment-2-questlog.vercel.app/](https://react-assignment-2-questlog.vercel.app/)
