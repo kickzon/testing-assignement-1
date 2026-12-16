@@ -17,3 +17,18 @@ test('shows only albums with the selected listening status', async ({ page }) =>
   await expect(auroraLines).toBeVisible()
   await expect(paperSkies).toHaveCount(0)
 })
+
+test('keeps the selected status filter after a reload', async ({ page }) => {
+  await page.goto('/')
+
+  const filters = page.getByRole('navigation', { name: 'Filter albums by status' })
+  const listened = filters.getByRole('button', { name: 'Listened', exact: true })
+  await listened.click()
+  await expect(listened).toHaveAttribute('aria-pressed', 'true')
+
+  await page.reload()
+
+  await expect(listened).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('link', { name: 'Paper Skies' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Aurora Lines' })).toHaveCount(0)
+})
