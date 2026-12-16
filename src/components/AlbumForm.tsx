@@ -5,26 +5,28 @@ import type { AlbumStatus, NewAlbum } from "../types/album";
 interface AlbumFormProps {
   onSubmit: (album: NewAlbum) => Promise<void>;
   isSaving: boolean;
+  initialAlbum?: NewAlbum;
 }
 
-function AlbumForm({ onSubmit, isSaving }: AlbumFormProps) {
-  const [title, setTitle] = useState("");
-  const [artist, setArtist] = useState("");
-  const [genre, setGenre] = useState("");
-  const [status, setStatus] = useState<AlbumStatus>("Want to listen");
-  const [rating, setRating] = useState("");
-  const [imageUrl, setImageUrl] = useState("");
-  const [date, setDate] = useState("");
-  const [notes, setNotes] = useState("");
-  const [tags, setTags] = useState("");
+function AlbumForm({ onSubmit, isSaving, initialAlbum }: AlbumFormProps) {
+  const [title, setTitle] = useState(initialAlbum?.title ?? "");
+  const [artist, setArtist] = useState(initialAlbum?.subtitle ?? "");
+  const [genre, setGenre] = useState(initialAlbum?.category ?? "");
+  const [status, setStatus] = useState<AlbumStatus>(initialAlbum?.status ?? "Want to listen");
+  const [rating, setRating] = useState(initialAlbum?.rating == null ? "" : String(initialAlbum.rating));
+  const [imageUrl, setImageUrl] = useState(initialAlbum?.imageUrl ?? "");
+  const [date, setDate] = useState(initialAlbum?.date ?? "");
+  const [notes, setNotes] = useState(initialAlbum?.notes ?? "");
+  const initialTags = initialAlbum?.tags.join(", ") ?? "";
+  const [tags, setTags] = useState(initialTags);
+  const submitLabel = initialAlbum ? "Save changes" : "Add album";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const parsedTags = tags
-      .split(",")
-      .map((tag) => tag.trim())
-      .filter(Boolean);
+    const parsedTags = initialAlbum && tags === initialTags
+      ? initialAlbum.tags
+      : tags.split(",").map((tag) => tag.trim()).filter(Boolean);
 
     const newAlbum: NewAlbum = {
       title,
@@ -156,7 +158,7 @@ function AlbumForm({ onSubmit, isSaving }: AlbumFormProps) {
       </div>
 
       <button className="primary-button" type="submit" disabled={isSaving}>
-        {isSaving ? "Saving..." : "Add album"}
+        {isSaving ? "Saving..." : submitLabel}
       </button>
     </form>
   );

@@ -542,15 +542,18 @@ p {
   background-color: var(--color-surface);
 }
 
-.album-actions h2 {
-  margin-top: 0;
+.album-editor summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 800;
 }
 
-.edit-form {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
-  gap: 1rem;
-  align-items: end;
+.album-actions .album-form {
+  margin-top: 1.25rem;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  box-shadow: none;
 }
 
 .danger-button {
@@ -591,14 +594,6 @@ p {
 
   .details-cover {
     max-width: 32rem;
-  }
-
-  .edit-form {
-    grid-template-columns: 1fr;
-  }
-
-  .edit-form .primary-button {
-    justify-self: stretch;
   }
 }
 
